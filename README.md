@@ -1,11 +1,9 @@
 # Merge Sort: Scholarship Applicant Ranker
 
-A Gradio app that scores scholarship applicants (GPA, volunteer hours, essay score), sorts them from highest to lowest with a **hand-written merge sort**, and animates every merge step so a non-expert can follow the ranking. It shows the **top N** and the **full ranking**.
+A Gradio app that scores scholarship applicants (GPA, volunteer hours, essay score), sorts them from highest to lowest with a **handwritten merge sort**, and animates every merge step so a non-expert can follow the ranking. It shows the **top N** and the **full ranking**.
 
 ## Demo video/gif/screenshot of test
 
-> **Add your screenshots or GIF here before submitting**, for example:
->
 > ![Start screen](screenshots/start.png)
 > ![Mid-merge step (blue and purple groups)](screenshots/merge_step.png)
 > ![Final result, top 3 in green](screenshots/final_top3.png)
@@ -22,40 +20,6 @@ A Gradio app that scores scholarship applicants (GPA, volunteer hours, essay sco
 - Bar length = the applicant's score; the number on the left = current position in the list.
 - A sentence above the bars explains each step in plain English (e.g. *"Two sorted groups are ready to merge: [A, B] and [C, D]"*).
 - With the 10 sample applicants the animation has 20 frames.
-
-### Testing and verification
-
-Tests imported the app's functions and compared against `sorted()` (used for validation only, never in the app).
-
-| #  | Test                    | Input                                               | Expected                                     | Result         |
-|----|-------------------------|-----------------------------------------------------|----------------------------------------------|----------------|
-| 1  | Normal case             | 10 sample applicants                                | Descending by score, matches `sorted()`      | Pass           |
-| 2  | Empty list              | `[]`                                                | `[]`, no crash                               | Pass           |
-| 3  | Single item             | 1 applicant                                         | Same applicant returned                      | Pass           |
-| 4  | Ascending input         | Scores 0 to 7                                       | Reversed to 7 down to 0                      | Pass           |
-| 5  | All tied                | 4 applicants, all 0.5 (A, B, C, D)                  | Order unchanged (stable)                     | Pass           |
-| 6  | Random stress test      | 500 random lists, 0 to 30 items, duplicates allowed | Matches `sorted(..., reverse=True)`          | Pass (500/500) |
-| 7  | Constant feature column | Same GPA for everyone                               | No divide-by-zero; feature contributes 0     | Pass           |
-| 8  | Top N blank             | `None`                                              | Treated as 1                                 | Pass           |
-| 9  | Top N 0 or negative     | `0`, `-5`                                           | Clamped to 1                                 | Pass           |
-| 10 | Top N too large         | `99`                                                | Clamped to 10                                | Pass           |
-| 11 | Top N decimal           | `2.7`                                               | Truncated to 2                               | Pass           |
-| 12 | Animation length        | 10 applicants                                       | 1 start + 9 merges x 2 frames + 1 final = 20 | Pass           |
-
-Sample-data ranking produced by the app:
-
-| Rank | Applicant | Score |
-|------|-----------|-------|
-| 1    | Welly     | 0.798 |
-| 2    | Bagel     | 0.795 |
-| 3    | PP        | 0.785 |
-| 4    | RowRow    | 0.738 |
-| 5    | Jack      | 0.646 |
-| 6    | TiTi      | 0.628 |
-| 7    | Chary     | 0.579 |
-| 8    | Lee       | 0.498 |
-| 9    | CoCo      | 0.360 |
-| 10   | Noah      | 0.000 |
 
 ## Problem Breakdown & Computational Thinking
 
@@ -92,7 +56,7 @@ Rationale: GPA is the strongest evidence of academic ability, volunteering shows
   - Every merge repeats one comparison: compare the front item of each group, take the higher score, advance. Items are copied into order rather than swapped.
 - **Abstraction**
   - *Shown:* names, positions, score bars, the two groups being merged (blue and purple), the merge result in plain English, and the final top N in green.
-  - *Hidden:* index arithmetic (`lo`, `mid`, `hi`, `i`, `j`), the recursion stack, the normalisation maths, and individual item-by-item comparisons (one frame per merge is enough to follow).
+  - *Hidden:* index arithmetic (`lo`, `mid`, `hi`, `i`, `j`), the recursion stack, the normalization maths, and individual item-by-item comparisons (one frame per merge is enough to follow).
 - **Algorithm design**
   - *Data structures:* a pandas `DataFrame` for input, a NumPy array of weights, a list of dictionaries during sorting, and `top_n` (int) and `delay` (float) as user inputs.
   - *Flow:* input (Top N, speed) → processing (score, merge sort) → output (animation, Top N table, Full Ranking table). `run()` is a generator that yields one HTML frame per step, so Gradio updates the page live.
@@ -132,7 +96,7 @@ flowchart TD
 ## Steps to Run
 
 1. Install Python 3.9 or newer.
-2. Install the dependencies:
+2. Install the dependencies listed in requirements.txt:
    ```bash
    pip install gradio numpy pandas
    ```
@@ -140,15 +104,53 @@ flowchart TD
    ```bash
    python app.py
    ```
-4. Open the local URL printed in the terminal (usually http://127.0.0.1:7860).
+4. Open the local URL printed in the terminal.
 5. Set **Show top N** and **Seconds per step**, then click **Sort applicants**.
 
-## Hugging Face Link
+## Render Link
 
-[Add your Hugging Face Space link here](https://huggingface.co/spaces/YOUR-USERNAME/YOUR-SPACE-NAME)
+[Scholarship Applicant Ranker](https://scholarship-applicant-ranker.onrender.com)
+
+### Testing and verification
+
+Tests imported the app's functions and compared against `sorted()` (used for validation only, never in the app).
+
+| #  | Test                    | Input                                               | Expected                                     | Result         |
+|----|-------------------------|-----------------------------------------------------|----------------------------------------------|----------------|
+| 1  | Normal case             | 10 sample applicants                                | Descending by score, matches `sorted()`      | Pass           |
+| 2  | Empty list              | `[]`                                                | `[]`, no crash                               | Pass           |
+| 3  | Single item             | 1 applicant                                         | Same applicant returned                      | Pass           |
+| 4  | Ascending input         | Scores 0 to 7                                       | Reversed to 7 down to 0                      | Pass           |
+| 5  | All tied                | 4 applicants, all 0.5 (A, B, C, D)                  | Order unchanged (stable)                     | Pass           |
+| 6  | Random stress test      | 500 random lists, 0 to 30 items, duplicates allowed | Matches `sorted(..., reverse=True)`          | Pass (500/500) |
+| 7  | Constant feature column | Same GPA for everyone                               | No divide-by-zero; feature contributes 0     | Pass           |
+| 8  | Top N blank             | `None`                                              | Treated as 1                                 | Pass           |
+| 9  | Top N 0 or negative     | `0`, `-5`                                           | Clamped to 1                                 | Pass           |
+| 10 | Top N too large         | `99`                                                | Clamped to 10                                | Pass           |
+| 11 | Top N decimal           | `2.7`                                               | Truncated to 2                               | Pass           |
+| 12 | Animation length        | 10 applicants                                       | 1 start + 9 merges x 2 frames + 1 final = 20 | Pass           |
+
+Sample-data ranking produced by the app:
+
+| Rank | Applicant | Score |
+|------|-----------|-------|
+| 1    | Welly     | 0.798 |
+| 2    | Bagel     | 0.795 |
+| 3    | PP        | 0.785 |
+| 4    | RowRow    | 0.738 |
+| 5    | Jack      | 0.646 |
+| 6    | TiTi      | 0.628 |
+| 7    | Chary     | 0.579 |
+| 8    | Lee       | 0.498 |
+| 9    | CoCo      | 0.360 |
+| 10   | Noah      | 0.000 |
 
 ## Author & AI Acknowledgment
 
-**Author:** YOUR NAME (student ID)
+**Author:** Corwin Slemensky 20598731
 
-**AI acknowledgment:** *(edit this to describe exactly what you did and what AI did)* Claude (Anthropic) was used to help write this README, including the flowchart and test tables, and to run the test cases whose results are reported above. The app code in `app.py` and the merge sort implementation were written by the author.
+**AI acknowledgment:** Claude (Anthropic) was used to:
+- help use the NumPy and Pandas libraries to convert the data to allow for matrix/vector multiplication
+- learn how to implement the merge sort algorithm in a way that can be visualized using the Gradio library
+- visualize the sorting animation and help set up the Gradio GUI
+- Create the tables and flowchart in this README
